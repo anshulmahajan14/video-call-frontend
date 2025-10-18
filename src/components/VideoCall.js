@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:5000"); // replace later with Render backend URL
+const socket = io(process.env.REACT_APP_BACKEND_URL);
+
 
 function VideoCall() {
   const localVideo = useRef(null);
@@ -27,3 +28,4 @@ function VideoCall() {
 }
 
 export default VideoCall;
+
